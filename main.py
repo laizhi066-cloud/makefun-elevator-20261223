@@ -1,5 +1,6 @@
 # An elevator, stopped between floors, finally explains itself.
 # The toddler licked every button; the parent filmed it all.
+# Two alarm presses later, the machine took a short break.
 import os
 
 ENTRY = (
