@@ -1,4 +1,5 @@
 # The elevator explains why it stopped between floors.
+# Fourteen licked buttons later, it has earned the pause.
 import os
 
 LINE = "I stopped at 6.5 because your toddler licked all 14 buttons, hit the alarm twice, and you filmed it like a nature documentary."
