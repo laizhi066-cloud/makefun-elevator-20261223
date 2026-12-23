@@ -1,19 +1,27 @@
-# The elevator explains why it stopped between floors.
-# Fourteen licked buttons later, it has earned the pause.
+# An elevator, stopped between floors, finally explains itself.
+# The toddler licked every button; the parent filmed it all.
 import os
 
-LINE = "I stopped at 6.5 because your toddler licked all 14 buttons, hit the alarm twice, and you filmed it like a nature documentary."
-LIMIT = 160
+ENTRY = (
+    "I stopped at 6.5 because your toddler licked all 14 buttons, "
+    "hit the alarm twice, and you filmed it like a nature documentary."
+)
+MAX_CHARS = 160
+
+
+def validate(text: str) -> None:
+    if text.count("\n"):
+        raise ValueError("one line only")
+    if len(text) > MAX_CHARS:
+        raise ValueError("over the character limit")
+
 
 def main() -> None:
-    if "\n" in LINE:
-        raise ValueError("entry must stay on a single line")
-    if not 1 <= len(LINE) <= LIMIT:
-        raise ValueError(f"entry length {len(LINE)} outside 1..{LIMIT}")
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(f"wrote {len(LINE)} chars to /output/entry.txt")
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(ENTRY + "\n")
+    print(len(ENTRY), "chars written")
 
 
 if __name__ == "__main__":
